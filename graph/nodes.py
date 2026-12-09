@@ -6,18 +6,16 @@ from graph.service.intent_routing_service import router
 # Intent Classifier
 # --------------------------------------------------------------------------
 
-async def intent_classifier(state: TaskPilotState):
+async def intent_classifier_agent(state: TaskPilotState):
     result = router(
         conversation_history=state["conversation_history"],
         current_intent=state["current_intent"],
         current_message=state["current_message"],
     )
-    intent = result.intent
-    if intent == "general":
-        print("hello")
-        print(result)
+
     return {
-        "current_intent" : intent
+        "current_intent" : result.intent,
+        "output_message" : result.response
     }
 
 
@@ -25,7 +23,7 @@ async def intent_classifier(state: TaskPilotState):
 # Email Node
 # --------------------------------------------------------------------------
 
-async def email_node(state: TaskPilotState):
+async def email_domain_agent(state: TaskPilotState):
     pass
 
 
@@ -33,7 +31,7 @@ async def email_node(state: TaskPilotState):
 # Tasks Node
 # --------------------------------------------------------------------------
 
-async def tasks_node(state: TaskPilotState):
+async def tasks_domain_agent(state: TaskPilotState):
     pass
 
 
@@ -41,5 +39,5 @@ async def tasks_node(state: TaskPilotState):
 # Calendar Node
 # --------------------------------------------------------------------------
 
-async def calendar_node(state: TaskPilotState):
+async def calendar_domain_agent(state: TaskPilotState):
     pass

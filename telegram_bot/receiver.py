@@ -34,14 +34,12 @@ async def handle_message(
 
         result = await taskpilot_graph.ainvoke(initial_state)
         
-        print(result)
-
         final_message = result.get(
             "output_message",
             "Something went wrong.",
         )
 
-        await loading_message.edit_text("done")
+        await loading_message.edit_text(final_message)
 
     except Exception as e:
         print(f"TaskPilot error: {e}")
