@@ -1,4 +1,3 @@
-
 import asyncio
 
 from telegram import Update
@@ -9,6 +8,12 @@ from telegram.ext import (
     filters,
 )
 
+from graph.builder import build_graph
+
+
+# Build graph once during initialization
+taskpilot_graph = build_graph()
+
 
 async def handle_message(
     update: Update,
@@ -16,19 +21,34 @@ async def handle_message(
 ):
     user_message = update.message.text
 
-    # Send loading message
     loading_message = await update.message.reply_text(
         "TaskPilot is processing..."
     )
 
-    # Simulate processing
-    await asyncio.sleep(2)
+    try:
+        initial_state = {
+            "current_message": user_message,
+            "conversation_history": [],
+            "current_intent": None,
+        }
 
-    # Replace loading message
-    await loading_message.edit_text(
-        f"TaskPilot is connected successfully!\n\n"
-        f"You said: {user_message}"
-    )
+        result = await taskpilot_graph.ainvoke(initial_state)
+        
+        print(result)
+
+        final_message = result.get(
+            "output_message",
+            "Something went wrong.",
+        )
+
+        await loading_message.edit_text("done")
+
+    except Exception as e:
+        print(f"TaskPilot error: {e}")
+
+        await loading_message.edit_text(
+            "Sorry, something went wrong while processing your request."
+        )
 
 
 async def start_receiver(token: str):

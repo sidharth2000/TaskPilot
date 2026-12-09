@@ -1,11 +1,12 @@
 
 import os
-
 from dotenv import load_dotenv
+load_dotenv()
+
 from telegram_bot.receiver import start_receiver
 
 
-load_dotenv()
+
 
 
 async def main():
